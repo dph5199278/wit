@@ -44,12 +44,12 @@ public class BaseService<T> {
      *
      * @param ts 需更新的列表
      */
-    public void saveOrUpdateAll(final List<Object> ts) {
+    public void updateAll(final List<Object> ts) {
         Session session = hibernateFactory.openSession();
         Transaction tx = session.beginTransaction();
         try (session) {
             for (final Object t : ts) {
-                session.saveOrUpdate(t);
+                session.merge(t);
             }
             tx.commit();
         } catch (Exception ex) {
@@ -58,11 +58,25 @@ public class BaseService<T> {
         }
     }
 
-    public void saveOrUpdate(final Object t) {
+    public void update(final Object t) {
         Session session = hibernateFactory.openSession();
         Transaction tx = session.beginTransaction();
         try (session) {
-            session.saveOrUpdate(t);
+            session.merge(t);
+            tx.commit();
+        } catch (Exception ex) {
+            tx.rollback();
+            throw ex;
+        }
+    }
+
+    public void saveAll(final List<Object> ts) {
+        Session session = hibernateFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        try (session) {
+            for (final Object t : ts) {
+                session.merge(t);
+            }
             tx.commit();
         } catch (Exception ex) {
             tx.rollback();
@@ -74,7 +88,7 @@ public class BaseService<T> {
         Session session = hibernateFactory.openSession();
         Transaction tx = session.beginTransaction();
         try (session) {
-            session.save(t);
+            session.persist(t);
             tx.commit();
         } catch (Exception ex) {
             tx.rollback();
@@ -92,7 +106,7 @@ public class BaseService<T> {
         Transaction tx = session.beginTransaction();
         try (session) {
             for (final Object t : objects) {
-                session.delete(session.merge(t));
+                session.remove(session.merge(t));
             }
             tx.commit();
         } catch (Exception ex) {
@@ -105,7 +119,7 @@ public class BaseService<T> {
         Session session = hibernateFactory.openSession();
         Transaction tx = session.beginTransaction();
         try (session) {
-            session.delete(session.merge(object));
+            session.remove(session.merge(object));
             tx.commit();
         } catch (Exception ex) {
             tx.rollback();

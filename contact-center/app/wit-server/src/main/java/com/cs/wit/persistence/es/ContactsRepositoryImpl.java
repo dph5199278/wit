@@ -85,12 +85,12 @@ public class ContactsRepositoryImpl implements ContactsEsCommonRepository {
         }
         TermRangeQuery.Builder termRangeQuery = new TermRangeQuery.Builder().field("createtime");
         if (begin != null) {
-            termRangeQuery.from(String.valueOf(begin.getTime()));
+            termRangeQuery.gte(String.valueOf(begin.getTime()));
         }
         if (end != null) {
-            termRangeQuery.to(String.valueOf(end.getTime()));
+            termRangeQuery.lte(String.valueOf(end.getTime()));
         } else {
-            termRangeQuery.to(String.valueOf(System.currentTimeMillis()));
+            termRangeQuery.lte(String.valueOf(System.currentTimeMillis()));
         }
         if (begin != null || end != null) {
             boolQueryBuilder.must(QueryBuilders.range().term(termRangeQuery.build()).build()._toQuery());
@@ -133,12 +133,12 @@ public class ContactsRepositoryImpl implements ContactsEsCommonRepository {
         }
         TermRangeQuery.Builder termRangeQuery = new TermRangeQuery.Builder().field("createtime");
         if (begin != null) {
-            termRangeQuery.from(String.valueOf(begin.getTime()));
+            termRangeQuery.gte(String.valueOf(begin.getTime()));
         }
         if (end != null) {
-            termRangeQuery.to(String.valueOf(end.getTime()));
+            termRangeQuery.lte(String.valueOf(end.getTime()));
         } else {
-            termRangeQuery.to(String.valueOf(System.currentTimeMillis()));
+            termRangeQuery.lte(String.valueOf(System.currentTimeMillis()));
         }
         if (begin != null || end != null) {
             boolQueryBuilder.must(QueryBuilders.range().term(termRangeQuery.build()).build()._toQuery());

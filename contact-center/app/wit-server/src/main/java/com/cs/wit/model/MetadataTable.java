@@ -32,7 +32,7 @@ import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
 import jakarta.persistence.Transient;
 import com.cs.wit.hibernate.id.Uuid7IdGeneratorType;
-import org.hibernate.annotations.Where;
+import org.hibernate.annotations.SQLRestriction;
 
 
 @Entity
@@ -102,7 +102,7 @@ public class MetadataTable implements java.io.Serializable{
 	/**
 	 * @return the tableproperty
 	 */
-	@Where(clause="impfield=0")	//不载入 设置为 禁用 导入导出的字段
+	@SQLRestriction("impfield=0")	//不载入 设置为 禁用 导入导出的字段
 	@OneToMany(cascade = CascadeType.ALL,fetch = FetchType.EAGER)
 	@JoinColumn(name = "dbtableid")
 	@OrderBy("sortindex")

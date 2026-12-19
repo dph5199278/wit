@@ -170,10 +170,10 @@ public class QuickReplyRepositoryImpl implements QuickReplyEsCommonRepository {
         Page<QuickReply> pages = null;
 
         BoolQuery.Builder beginFilter = QueryBuilders.bool().should(QueryBuilders.exists().field("begintime").build()._toQuery())
-            .should(QueryBuilders.range().term(new TermRangeQuery.Builder().field("begintime").from(
+            .should(QueryBuilders.range().term(new TermRangeQuery.Builder().field("begintime").gte(
                 String.valueOf(System.currentTimeMillis())).build()).build()._toQuery());
         BoolQuery.Builder endFilter = QueryBuilders.bool().should(QueryBuilders.exists().field("endtime").build()._toQuery())
-            .should(QueryBuilders.range().term(new TermRangeQuery.Builder().field("endtime").to(
+            .should(QueryBuilders.range().term(new TermRangeQuery.Builder().field("endtime").lte(
                 String.valueOf(System.currentTimeMillis())).build()).build()._toQuery());
 
         NativeQueryBuilder searchQueryBuilder = new NativeQueryBuilder().withQuery(boolQueryBuilder.build()._toQuery())

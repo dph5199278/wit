@@ -19,8 +19,8 @@ import com.cs.wit.basic.auth.AuthRedisTemplate;
 import com.cs.wit.cache.RedisObjectMapper;
 import com.cs.wit.cache.RedisSsoKey;
 import org.springframework.beans.factory.ObjectProvider;
-import org.springframework.boot.autoconfigure.data.redis.RedisProperties;
-import org.springframework.boot.autoconfigure.session.SessionProperties;
+import org.springframework.boot.data.redis.autoconfigure.DataRedisProperties;
+import org.springframework.boot.session.autoconfigure.SessionProperties;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -55,7 +55,7 @@ public class WebServerSessionConfigure {
     @Bean
     public RedisIndexedSessionRepository redisIndexedSessionRepository(@NonNull RedisTemplate<String, Object> sessionRedisTemplate,
         @NonNull ApplicationEventPublisher applicationEventPublisher, @NonNull ObjectProvider<SessionRepositoryCustomizer<RedisIndexedSessionRepository>> sessionRepositoryCustomizers,
-        @NonNull RedisProperties redisProperties, @NonNull SessionProperties sessionProperties) {
+        @NonNull DataRedisProperties redisProperties, @NonNull SessionProperties sessionProperties) {
         RedisIndexedSessionRepository repository = new RedisIndexedSessionRepository(sessionRedisTemplate);
         repository.setDefaultMaxInactiveInterval(sessionProperties.getTimeout());
         repository.setFlushMode(FlushMode.IMMEDIATE);

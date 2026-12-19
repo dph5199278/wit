@@ -87,10 +87,10 @@ public class TopicRepositoryImpl implements TopicEsCommonRepository {
         }
 
         BoolQuery.Builder beginFilter = QueryBuilders.bool().should(QueryBuilders.exists().field("begintime").build()._toQuery())
-            .should(QueryBuilders.range().term(new TermRangeQuery.Builder().field("begintime").to(
+            .should(QueryBuilders.range().term(new TermRangeQuery.Builder().field("begintime").lte(
                 String.valueOf(System.currentTimeMillis())).build()).build()._toQuery());
         BoolQuery.Builder endFilter = QueryBuilders.bool().should(QueryBuilders.exists().field("endtime").build()._toQuery())
-            .should(QueryBuilders.range().term(new TermRangeQuery.Builder().field("endtime").from(
+            .should(QueryBuilders.range().term(new TermRangeQuery.Builder().field("endtime").gte(
             String.valueOf(System.currentTimeMillis())).build()).build()._toQuery());
 
         NativeQueryBuilder searchQueryBuilder = new NativeQueryBuilder().withQuery(boolQueryBuilder.build()._toQuery())
@@ -142,10 +142,10 @@ public class TopicRepositoryImpl implements TopicEsCommonRepository {
         Page<Topic> pages = null;
 
         BoolQuery.Builder beginFilter = QueryBuilders.bool().should(QueryBuilders.exists().field("begintime").build()._toQuery())
-            .should(QueryBuilders.range().term(new TermRangeQuery.Builder().field("begintime").to(
+            .should(QueryBuilders.range().term(new TermRangeQuery.Builder().field("begintime").lte(
                 String.valueOf(System.currentTimeMillis())).build()).build()._toQuery());
         BoolQuery.Builder endFilter = QueryBuilders.bool().should(QueryBuilders.exists().field("endtime").build()._toQuery())
-            .should(QueryBuilders.range().term(new TermRangeQuery.Builder().field("endtime").from(
+            .should(QueryBuilders.range().term(new TermRangeQuery.Builder().field("endtime").gte(
                 String.valueOf(System.currentTimeMillis())).build()).build()._toQuery());
 
         NativeQueryBuilder searchQueryBuilder = new NativeQueryBuilder().withQuery(boolQueryBuilder.build()._toQuery())
