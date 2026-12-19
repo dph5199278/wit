@@ -56,16 +56,16 @@ public class SearchTools {
             } else {
                 switch (formFilterItem.getCond()) {
                     case "01":
-                        tempQueryBuilder = QueryBuilders.range().term(new TermRangeQuery.Builder().field(formFilterItem.getField()).from(formFilterItem.getValue()).build()).build()._toQuery();
+                        tempQueryBuilder = QueryBuilders.range().term(new TermRangeQuery.Builder().field(formFilterItem.getField()).gte(formFilterItem.getValue()).build()).build()._toQuery();
                         break;
                     case "02":
-                        tempQueryBuilder = QueryBuilders.range().term(new TermRangeQuery.Builder().field(formFilterItem.getField()).from(formFilterItem.getValue()).build()).build()._toQuery();
+                        tempQueryBuilder = QueryBuilders.range().term(new TermRangeQuery.Builder().field(formFilterItem.getField()).gte(formFilterItem.getValue()).build()).build()._toQuery();
                         break;
                     case "03":
-                        tempQueryBuilder = QueryBuilders.range().term(new TermRangeQuery.Builder().field(formFilterItem.getField()).to(formFilterItem.getValue()).build()).build()._toQuery();
+                        tempQueryBuilder = QueryBuilders.range().term(new TermRangeQuery.Builder().field(formFilterItem.getField()).lte(formFilterItem.getValue()).build()).build()._toQuery();
                         break;
                     case "04":
-                        tempQueryBuilder = QueryBuilders.range().term(new TermRangeQuery.Builder().field(formFilterItem.getField()).to(formFilterItem.getValue()).build()).build()._toQuery();
+                        tempQueryBuilder = QueryBuilders.range().term(new TermRangeQuery.Builder().field(formFilterItem.getField()).lte(formFilterItem.getValue()).build()).build()._toQuery();
                         break;
                     case "05":
                         tempQueryBuilder = QueryBuilders.term(builder -> builder.field(formFilterItem.getField()).value(formFilterItem.getValue()));
@@ -117,16 +117,16 @@ public class SearchTools {
             } else {
                 switch (formFilterItem.getCond()) {
                     case "01":
-                        tempQueryBuilder = QueryBuilders.range().term(new TermRangeQuery.Builder().field(formFilterItem.getField()).from(formFilterItem.getValue()).build()).build()._toQuery();
+                        tempQueryBuilder = QueryBuilders.range().term(new TermRangeQuery.Builder().field(formFilterItem.getField()).gte(formFilterItem.getValue()).build()).build()._toQuery();
                         break;
                     case "02":
-                        tempQueryBuilder = QueryBuilders.range().term(new TermRangeQuery.Builder().field(formFilterItem.getField()).from(formFilterItem.getValue()).build()).build()._toQuery();
+                        tempQueryBuilder = QueryBuilders.range().term(new TermRangeQuery.Builder().field(formFilterItem.getField()).gte(formFilterItem.getValue()).build()).build()._toQuery();
                         break;
                     case "03":
-                        tempQueryBuilder = QueryBuilders.range().term(new TermRangeQuery.Builder().field(formFilterItem.getField()).to(formFilterItem.getValue()).build()).build()._toQuery();
+                        tempQueryBuilder = QueryBuilders.range().term(new TermRangeQuery.Builder().field(formFilterItem.getField()).lte(formFilterItem.getValue()).build()).build()._toQuery();
                         break;
                     case "04":
-                        tempQueryBuilder = QueryBuilders.range().term(new TermRangeQuery.Builder().field(formFilterItem.getField()).to(formFilterItem.getValue()).build()).build()._toQuery();
+                        tempQueryBuilder = QueryBuilders.range().term(new TermRangeQuery.Builder().field(formFilterItem.getField()).lte(formFilterItem.getValue()).build()).build()._toQuery();
                         break;
                     case "05":
                         tempQueryBuilder = QueryBuilders.term(builder -> builder.field(formFilterItem.getField()).value(formFilterItem.getValue()));

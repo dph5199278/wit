@@ -63,14 +63,20 @@ public class SyncDatabaseAspect {
                 if (data instanceof CskefuList) {
                     /** 只有一个地方用到，从ES同步数据到MySQL **/
                 } else if (data instanceof List) {
-                    // TODO 批量建联系人操作会执行这段代码，此处会报错，但是批量更新可以通过
-                    dbDataRes.saveOrUpdateAll((List<Object>) data);
+                    // 联系人操作
+                    try {
+                        // 批量更新
+                        dbDataRes.updateAll((List<Object>) data);
+                    } catch (RollbackException ex) {
+                        // 批量插入
+                        dbDataRes.saveAll((List<Object>) data);
+                    }
                 } else {
                     try {
-                        // 更新时，执行此代码，但是新建时会报错
-                        dbDataRes.saveOrUpdate(data);
+                        // 更新
+                        dbDataRes.update(data);
                     } catch (RollbackException ex) {
-                        // 报错的情况下，执行此代码
+                        // 插入
                         dbDataRes.save(data);
                     }
                 }
